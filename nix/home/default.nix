@@ -308,8 +308,8 @@ in
       go-tools
       gopls
       lua-language-server
+      markdown-oxide
       markdownlint-cli
-      marksman
       nixd
       nixfmt
       oxfmt
