@@ -9,8 +9,8 @@
   cameraLight = true;
   apps = [ "curseforge" ];
   nvidia = {
-    version = "620.70.06";
-    sha256 = "sha256-KRGOOr0IwHVZvMo9nHYjjQOUkK8DYqLlvPy+cgSv1LE=";
+    version = "620.73.04";
+    sha256 = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
   };
   # The first monitor is the primary one.
   monitors = [
