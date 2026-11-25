@@ -36,7 +36,7 @@ in
       type = lib.types.listOf lib.types.str;
       default = [
         "${nixApps}/Firefox.app"
-        "/Applications/Rex Beta.app"
+        "/Applications/Rex.app"
         "${nixApps}/Notion.app"
         "/Applications/Notion Calendar.app"
         "/Applications/Todoist.app"
