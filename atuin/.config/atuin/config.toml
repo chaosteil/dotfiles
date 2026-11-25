@@ -7,3 +7,7 @@ inline_height = 15
 filter_mode = "global"
 filter_mode_shell_up_key_binding = "session"
 show_preview = true
+
+[daemon]
+enabled = true
+autostart = true
