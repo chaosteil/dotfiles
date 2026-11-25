@@ -65,5 +65,7 @@ When the work is done, ask me if I want it in the main checkout. "Rebase onto
 1. Rebase the stack onto `default@`, or onto `default@-` when `default@` is
    empty.
 2. In the main checkout, run `jj new <top of the stack>`.
+3. Remove the workspace. Do not ask me first. Run `jj workspace forget <name>`,
+   then delete its directory.
 
 Do not rebase onto `main` or `trunk()` unless I name it.
