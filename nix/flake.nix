@@ -257,6 +257,7 @@
                 statix check nix
                 deadnix --fail nix
                 shellcheck agents/claude/hooks/*.sh agents/bin/program-status agents/bin/agent-neighbours agents/codex/program-status agents/codex/session-start agents/rex/agent-panes agents/rex/codeview-zoom agents/rex/rex-diagram setup/arch-nix/install.sh
+                shellcheck agents/bin/agent agents/codex/merge-hooks.sh
                 shellcheck --shell=bash nix/scripts/nvidia-sync nix/scripts/lid-awake
                 touch "$out"
               '';
