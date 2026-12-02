@@ -45,6 +45,12 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+vim.api.nvim_create_user_command("CodexTerminal", function()
+	vim.cmd.new()
+	vim.fn.jobstart({ "codex" }, { term = true })
+	vim.cmd.startinsert()
+end, { desc = "Open the Codex CLI in a terminal" })
+
 require("lazy").setup({
 	{
 		"chaosteil/pierre-theme.nvim",
@@ -933,7 +939,24 @@ require("lazy").setup({
 			"nvim-lua/plenary.nvim",
 			"nvim-treesitter/nvim-treesitter",
 		},
-		opts = {},
+		opts = function()
+			local adapter = vim.g.dotfiles_default_agent == "claude" and "claude_code" or "codex"
+			return {
+				adapters = {
+					acp = {
+						codex = function()
+							return require("codecompanion.adapters").extend("codex", {
+								defaults = { auth_method = "chat-gpt" },
+							})
+						end,
+					},
+				},
+				interactions = {
+					chat = { adapter = adapter },
+					inline = { adapter = adapter },
+				},
+			}
+		end,
 	},
 })
 

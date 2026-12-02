@@ -327,9 +327,14 @@ in
   programs.neovim = {
     enable = true;
     sideloadInitLua = true;
+    initLua = ''
+      vim.g.dotfiles_default_agent = "${config.local.defaultAgent}"
+    '';
     package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
     extraPackages = with pkgs; [
       bash-language-server
+      claude-agent-acp
+      codex-acp
       delve
       dockerfile-language-server
       eslint_d
@@ -355,6 +360,6 @@ in
       yamlfix
       yamllint
       zls
-    ];
+    ] ++ [ config.programs.codex.package ];
   };
 }
