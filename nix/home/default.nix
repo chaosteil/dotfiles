@@ -322,6 +322,11 @@ in
       run ${lib.getExe pkgs.symposium} init --add-agent claude --add-agent codex --hook-scope global || warnEcho "Symposium did not register its hooks."
     '';
 
+  home.activation.codexRemoteControl = lib.hm.dag.entryAfter [ "codexMutableSettings" ] ''
+    run env CODEX_HOME="$HOME/.codex" ${lib.getExe config.programs.codex.package} \
+      app-server daemon enable-remote-control
+  '';
+
   programs.fish.enable = true;
   programs.man.package = pkgs.man;
   programs.neovim = {
