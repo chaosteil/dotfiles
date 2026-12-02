@@ -207,6 +207,7 @@ in
       "application/x-extension-xhtml" = "firefox.desktop";
       "application/x-extension-xht" = "firefox.desktop";
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+      "x-scheme-handler/codex" = "chatgpt.desktop";
     };
   };
 }
