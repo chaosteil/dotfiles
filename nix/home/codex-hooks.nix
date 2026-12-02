@@ -1,4 +1,4 @@
-# The hooks of Codex, for programs.codex.hooks. Each event runs
+# Each event runs
 # codex-program-status, which reports the state of Codex to the terminal.
 # Some events also run agent-panes, which keeps the Rex layout: subagent
 # panes and repo columns. A Bash call also runs codeview-zoom, which lets a

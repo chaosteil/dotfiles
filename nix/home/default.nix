@@ -24,6 +24,23 @@ let
     ''
   ) [ "agent" "slop" ];
 
+  codexHooks = pkgs.writeText "codex-hooks.json" (builtins.toJSON {
+    hooks = import ./codex-hooks.nix {
+      inherit lib;
+      bin = "${config.home.profileDirectory}/bin";
+    };
+  });
+
+  symposiumConfigSource = pkgs.writeText "symposium-config.toml" "auto-update = \"off\"\n";
+  symposiumCodexHooks = pkgs.runCommandLocal "symposium-codex-hooks.json" { } ''
+    export HOME="$TMPDIR/home"
+    export XDG_CONFIG_HOME="$HOME/.config"
+    mkdir -p "$XDG_CONFIG_HOME/symposium"
+    cp ${symposiumConfigSource} "$XDG_CONFIG_HOME/symposium/config.toml"
+    ${lib.getExe pkgs.symposium} init --add-agent codex --hook-scope global
+    cp "$HOME/.codex/hooks.json" "$out"
+  '';
+
   skills = {
     simple-english = "${inputs.skill-simple-english}/skills/simple-english";
     jujutsu = "${inputs.skill-jujutsu}/jujutsu";
@@ -153,7 +170,7 @@ in
     ".zshenv".source = link "zsh/.zshenv";
     ".zshrc".source = link "zsh/.zshrc";
 
-    # The activation claudeSettings below writes this file.
+    # The agentHooks activation writes this file.
     "${claudeSettings}".enable = false;
   }
   # Codex, Gemini CLI, OpenCode, Copilot CLI, and Cursor read the skills
@@ -181,10 +198,6 @@ in
         network_access = true;
         writable_roots = [ "${config.home.homeDirectory}/code/workspaces" ];
       };
-    };
-    hooks = import ./codex-hooks.nix {
-      inherit lib;
-      bin = "${config.home.profileDirectory}/bin";
     };
   };
 
@@ -281,12 +294,12 @@ in
 
   # Symposium adds its own hooks to the Claude Code settings, so the file
   # must be a normal file. Write the generated settings, then let
-  # symposium add its hooks.
-  home.activation.claudeSettings =
+  # Symposium add its hooks.
+  home.activation.agentHooks =
     let
       symposiumConfig = "${config.xdg.configHome}/symposium/config.toml";
     in
-    lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    lib.hm.dag.entryAfter [ "linkGeneration" "codexMutableSettings" ] ''
       run mkdir -p "$HOME/.claude"
       run install -m 644 ${config.home.file.${claudeSettings}.source} "$HOME/.claude/settings.json"
 
@@ -299,10 +312,14 @@ in
       # plugin consent there.
       if [[ ! -e "${symposiumConfig}" ]]; then
         run mkdir -p "${config.xdg.configHome}/symposium"
-        run install -m 644 ${pkgs.writeText "symposium-config.toml" "auto-update = \"off\"\n"} "${symposiumConfig}"
+        run install -m 644 ${symposiumConfigSource} "${symposiumConfig}"
       fi
 
-      run ${lib.getExe pkgs.symposium} init --add-agent claude --hook-scope global || warnEcho "symposium did not register its hooks"
+      run ${lib.getExe pkgs.bash} ${../../agents/codex/merge-hooks.sh} \
+        "$HOME/.codex/hooks.json" ${codexHooks} ${symposiumCodexHooks} \
+        ${lib.escapeShellArg "${config.xdg.stateHome}/dotfiles/codex-hooks.json"} ${lib.getExe pkgs.jq}
+
+      run ${lib.getExe pkgs.symposium} init --add-agent claude --add-agent codex --hook-scope global || warnEcho "Symposium did not register its hooks."
     '';
 
   programs.fish.enable = true;
