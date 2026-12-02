@@ -44,6 +44,12 @@
       description = "The prefix of the jj bookmarks that this account pushes.";
     };
 
+    defaultAgent = lib.mkOption {
+      type = lib.types.enum [ "codex" "claude" ];
+      default = "codex";
+      description = "The default coding agent on this machine.";
+    };
+
     apps = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];

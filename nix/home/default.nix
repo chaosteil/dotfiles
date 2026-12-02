@@ -18,6 +18,12 @@ let
   # The name that programs.claude-code gives to its settings file.
   claudeSettings = "${config.programs.claude-code.configDir}/settings.json";
 
+  agentLaunchers = map (
+    name: pkgs.writeShellScriptBin name ''
+      exec ${pkgs.bash}/bin/bash ${../../agents/bin/agent} ${name} ${config.local.defaultAgent} "$@"
+    ''
+  ) [ "agent" "slop" ];
+
   skills = {
     simple-english = "${inputs.skill-simple-english}/skills/simple-english";
     jujutsu = "${inputs.skill-jujutsu}/jujutsu";
@@ -62,6 +68,7 @@ in
     pkgs.codeview-zoom
     pkgs.rex-diagram
   ]
+  ++ agentLaunchers
   ++ namedPackages (import ./packages.nix ++ config.local.apps);
 
   # init.lua of Rex loads the chaoshub action from here.
@@ -166,6 +173,8 @@ in
       # workspaces of AGENTS.md, and can use the network, for example to
       # push. Other writes still ask first.
       sandbox_mode = "workspace-write";
+      approval_policy = "on-request";
+      approvals_reviewer = "auto_review";
       sandbox_workspace_write = {
         network_access = true;
         writable_roots = [ "${config.home.homeDirectory}/code/workspaces" ];

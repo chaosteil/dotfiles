@@ -57,7 +57,6 @@ alias cat='bat'
 alias vim='nvim'
 alias vi='nvim'
 
-alias slop='claude --dangerously-skip-permissions'
 
 # SSH agent should be available everywhere
 export SSH_AUTH_SOCK=${SSH_AUTH_SOCK:-"$XDG_RUNTIME_DIR/ssh-agent.socket"}

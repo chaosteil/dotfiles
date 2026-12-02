@@ -24,7 +24,6 @@ if status is-interactive
     alias cat bat
     alias vim nvim
     alias vi nvim
-    alias slop 'claude --dangerously-skip-permissions'
 
     function cv
         nvim -c "Codeview $argv"

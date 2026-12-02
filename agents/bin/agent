@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode=$1
+selected=$2
+shift 2
+
+case ${1-} in
+  --agent)
+    selected=${2-}
+    if [[ $# -ge 2 ]]; then
+      shift 2
+    fi
+    ;;
+esac
+
+if [[ ${1-} == -- ]]; then
+  shift
+fi
+
+case $selected in
+  codex)
+    exec codex "$@"
+    ;;
+  claude)
+    if [[ $mode == slop ]]; then
+      exec claude --permission-mode auto "$@"
+    fi
+    exec claude "$@"
+    ;;
+  *)
+    printf '%s: Select codex or claude with --agent.\n' "$mode" >&2
+    exit 2
+    ;;
+esac
