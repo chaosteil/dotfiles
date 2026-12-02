@@ -45,7 +45,10 @@
     };
 
     defaultAgent = lib.mkOption {
-      type = lib.types.enum [ "codex" "claude" ];
+      type = lib.types.enum [
+        "codex"
+        "claude"
+      ];
       default = "codex";
       description = "The default coding agent on this machine.";
     };

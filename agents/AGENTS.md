@@ -59,7 +59,7 @@ working-copy commit is `default@`. Start the new workspace from `default@`, or
 from `default@-` when `default@` is empty. Keep the new commits on that base.
 
 In Codex, identify the base from the main checkout with
-`jj --no-pager log -r default@ -T 'if(empty, "default@-", "default@")'`.
+`jj --no-pager log --no-graph -r default@ -T 'if(empty, "default@-", "default@")'`.
 Use `jj workspace add -r <base> -- <absolute-path>` to create the workspace.
 Use the workspace name as the last part of the path. The Codex rule permits
 this command form.

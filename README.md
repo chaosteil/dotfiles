@@ -43,8 +43,12 @@ agent --agent claude -- --agent implementer 'Implement the approved plan'
 
 With Codex, both commands use the same approval configuration as direct
 `codex` launches. The guardian reviews eligible requests to leave the
-sandbox. With Claude, `slop` requests Claude's `auto` permission mode. If
-the mode is unavailable, Claude returns an error. [Codex auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review)
+sandbox. [Codex auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review)
+
+With Claude, `slop` requests Claude's `auto` permission mode and passes
+through CLI errors. If auto mode is unavailable, Claude starts in Manual
+mode. Use Claude's mode indicator or `/permissions` to see the active mode.
+[Claude permission modes](https://code.claude.com/docs/en/permission-modes)
 
 Codex uses the Sol `implementer` for approved plans. Claude uses its own
 `implementer`. The Codex rule permits `jj workspace add -r <base> -- <path>`
@@ -61,9 +65,9 @@ and restart Neovim. Copilot supplies automatic completion.
 [CodeCompanion documentation](https://github.com/olimorris/codecompanion.nvim/blob/f52f9cadc668620e6e95e5d5b59240535bf5474d/doc/codecompanion.txt)
 
 The Codex adapter uses its own sandbox and approval mode. Its default
-mode uses auto-review. The adapter starts with the current project as
-its writable root and with network access off. Use `:CodexTerminal` for
-a native session with the managed write roots, network access, and
+mode uses auto-review. The adapter uses the current project as its
+workspace root. It starts with network access off. Use `:CodexTerminal`
+for a native session with the managed write roots, network access, and
 guardian. [Codex adapter modes](https://github.com/agentclientprotocol/codex-acp/blob/v2.8.0/src/AgentMode.ts)
 
 ### Desktop and remote control

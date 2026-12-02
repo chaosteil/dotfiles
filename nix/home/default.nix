@@ -18,18 +18,27 @@ let
   # The name that programs.claude-code gives to its settings file.
   claudeSettings = "${config.programs.claude-code.configDir}/settings.json";
 
-  agentLaunchers = map (
-    name: pkgs.writeShellScriptBin name ''
-      exec ${pkgs.bash}/bin/bash ${../../agents/bin/agent} ${name} ${config.local.defaultAgent} "$@"
-    ''
-  ) [ "agent" "slop" ];
+  agentLaunchers =
+    map
+      (
+        name:
+        pkgs.writeShellScriptBin name ''
+          exec ${pkgs.bash}/bin/bash ${../../agents/bin/agent} ${name} ${config.local.defaultAgent} "$@"
+        ''
+      )
+      [
+        "agent"
+        "slop"
+      ];
 
-  codexHooks = pkgs.writeText "codex-hooks.json" (builtins.toJSON {
-    hooks = import ./codex-hooks.nix {
-      inherit lib;
-      bin = "${config.home.profileDirectory}/bin";
-    };
-  });
+  codexHooks = pkgs.writeText "codex-hooks.json" (
+    builtins.toJSON {
+      hooks = import ./codex-hooks.nix {
+        inherit lib;
+        bin = "${config.home.profileDirectory}/bin";
+      };
+    }
+  );
 
   symposiumConfigSource = pkgs.writeText "symposium-config.toml" "auto-update = \"off\"\n";
   symposiumCodexHooks = pkgs.runCommandLocal "symposium-codex-hooks.json" { } ''
@@ -340,6 +349,7 @@ in
       bash-language-server
       claude-agent-acp
       codex-acp
+      config.programs.codex.package
       delve
       dockerfile-language-server
       eslint_d
@@ -365,6 +375,6 @@ in
       yamlfix
       yamllint
       zls
-    ] ++ [ config.programs.codex.package ];
+    ];
   };
 }
