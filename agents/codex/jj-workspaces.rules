@@ -1,0 +1,5 @@
+prefix_rule(
+    pattern = ["jj", "workspace", "add", "-r", ["default@", "default@-"], "--"],
+    decision = "allow",
+    justification = "Create a Jujutsu workspace from the default workspace.",
+)

@@ -11,7 +11,7 @@ isolation="No other agent works in this repository. Run the implementer in this 
 if [ -n "$list" ]; then
   isolation="Other agents work in this repository:
 $list
-Start the implementer with isolation: worktree. Do not edit files in this checkout yourself."
+Start the implementer with isolation: worktree. In a Jujutsu repository, use default@ as its base, or default@- if default@ is empty. Do not edit files in this checkout."
 fi
 
 context="The user approved the plan. Do not implement it yourself.
@@ -20,7 +20,7 @@ context="The user approved the plan. Do not implement it yourself.
 2. $isolation
 3. Start one implementer for the whole plan. Do not split the plan across agents.
 4. When the implementer reports, read its report and its diff. Then report the outcome to the user in a few sentences.
-5. If the implementer worked in a worktree, its commits sit on the commit that this checkout branched from. Run \`jj --no-pager log -r '<base>::'\` to see them. If the working copy here is empty, run \`jj rebase -r @ -o <top commit>\` so that this checkout includes the work. Then run \`jj workspace forget <name>\` and delete the worktree directory."
+5. If the implementer used a separate workspace, ask the user before you integrate its commits."
 
 jq -n --arg c "$context" \
   '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $c}}'

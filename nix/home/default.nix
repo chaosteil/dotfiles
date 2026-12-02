@@ -135,6 +135,7 @@ in
     # programs.claude-code below.
     ".agents/AGENTS.md".source = agentInstructions;
     ".codex/AGENTS.md".source = agentInstructions;
+    ".codex/agents/implementer.toml".source = ../../agents/codex/implementer.toml;
     ".gemini/AGENTS.md".source = agentInstructions;
     ".claude/skills/program-status".source = link "agents/claude/plugins/program-status";
     ".gitconfig".source = link "git/.gitconfig";
@@ -166,6 +167,7 @@ in
     # Codex keeps the trust of each hook in config.toml, so the file must
     # stay writable.
     mutableSettings = true;
+    rules.jj-workspaces = ../../agents/codex/jj-workspaces.rules;
     settings = {
       # Nix installs and updates Codex.
       check_for_update_on_startup = false;

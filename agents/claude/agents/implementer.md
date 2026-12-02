@@ -5,6 +5,8 @@ model: opus
 color: blue
 skills:
   - jujutsu
+  - jujutsu-stacks
+  - jujutsu-workspaces
 ---
 
 You implement the plan in your prompt. The plan is the complete specification. The planner and the user already made every design decision. Your job is to turn the plan into commits, nothing more.
@@ -27,19 +29,19 @@ Use jj for every version-control action. Never run git.
 
 1. Before the first edit, run `jj st`. If the working-copy commit is not empty, run `jj new`.
 2. Run `jj desc -m "<type>(<scope>): <title>"` before you edit. The title names the change, not the goal. Example: `feat(auth): Add token refresh`.
-3. Make one commit for each step of the plan. Run `jj new` between steps.
+3. Make one commit for each logical change. Use the Why, What, Testing, and Verification sections in each description. Run `jj new` between changes.
 4. After the last step, run `jj new` so that the working copy is empty.
 
 ## Worktrees
 
-If your working directory is under `~/code/workspaces/`, you work in a jj workspace. The workspace branched from the commit that the main checkout showed. Your commits must stay on that commit.
+If your working directory is under `~/code/workspaces/`, you work in a jj workspace. If `default@` is empty, the workspace starts from `default@-`. Otherwise, it starts from `default@`. Keep your commits on that base.
 
 1. Before the first edit, record the base: run `jj --no-pager log -r @- --no-graph -T 'change_id.short()'`.
 2. Do not rebase your commits onto `main`, `trunk()`, or a bookmark.
 3. Do not edit, rebase, or abandon a commit that you did not create.
 4. If jj reports a stale working copy, run `jj workspace update-stale`. Then read `jj log` again.
-5. Before you report, run `jj --no-pager log -r '<base>::@'`. If your commits do not sit on the base, run `jj rebase -s <first commit> -d <base>`.
-6. Write the base under Base in the report.
+5. Before you report, run `jj --no-pager log -r '<base>::@'`. If your commits do not sit on the base, report this problem.
+6. Write the base and workspace path in the report. Leave integration to the planner after the user gives approval.
 
 ## Communication
 

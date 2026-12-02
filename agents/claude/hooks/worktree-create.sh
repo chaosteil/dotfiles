@@ -19,11 +19,12 @@ name=$(basename "$path")
 [ -n "$name" ] || name=$(jq -r '.name // empty' <<<"$input")
 [ -n "$name" ] || name=$(date +%s)
 
-if root=$(jj --ignore-working-copy workspace root 2>/dev/null); then
+if jj --no-pager --ignore-working-copy workspace root >/dev/null 2>&1; then
+  root=$(jj --no-pager --ignore-working-copy workspace root --name default)
   path="$worktrees_dir/$(basename "$root")/$name"
-  base=$(jj --no-pager log --no-graph -r @ -T 'if(empty, "@-", "@")')
+  base=$(jj --no-pager -R "$root" log --no-graph -r default@ -T 'if(empty, "default@-", "default@")')
   mkdir -p "$(dirname "$path")"
-  jj workspace add --name "$name" -r "$base" "$path" >&2
+  jj --no-pager -R "$root" workspace add --name "$name" -r "$base" -- "$path" >&2
 elif root=$(git rev-parse --show-toplevel 2>/dev/null); then
   path="$worktrees_dir/$(basename "$root")/$name"
   mkdir -p "$(dirname "$path")"
