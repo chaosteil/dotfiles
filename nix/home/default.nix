@@ -45,7 +45,7 @@ let
     export HOME="$TMPDIR/home"
     export XDG_CONFIG_HOME="$HOME/.config"
     mkdir -p "$XDG_CONFIG_HOME/symposium"
-    cp ${symposiumConfigSource} "$XDG_CONFIG_HOME/symposium/config.toml"
+    install -m 644 ${symposiumConfigSource} "$XDG_CONFIG_HOME/symposium/config.toml"
     ${lib.getExe pkgs.symposium} init --add-agent codex --hook-scope global
     cp "$HOME/.codex/hooks.json" "$out"
   '';
