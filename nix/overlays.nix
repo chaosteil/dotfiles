@@ -329,10 +329,10 @@ inputs: [
     curseforge =
       let
         pname = "curseforge";
-        version = "1.326.0-42377";
+        version = "1.328.0-43478";
         src = final.fetchurl {
           url = "https://curseforge.overwolf.com/electron/linux/CurseForge-${version}.AppImage";
-          hash = "sha256-hy0GpwDqKi3ujEdA1aBRA/DBbHyWn1jMoiw2TErBAjo=";
+          hash = "sha256-OSG5vHmY654luaHC+0gKb0Bdjxnn012z+rGqX5MX40w=";
         };
         contents = final.appimageTools.extract { inherit pname version src; };
       in
