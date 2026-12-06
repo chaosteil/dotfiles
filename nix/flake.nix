@@ -161,16 +161,9 @@
           hostName,
         }:
         inputs.system-manager.lib.makeSystemConfig {
-          # Not nixpkgs.overlays: its "anything" type recurses infinitely.
-          overlays = import ./overlays.nix inputs;
           modules = [
             ./system
-            {
-              nixpkgs = {
-                hostPlatform = host.system;
-                config.allowUnfree = true;
-              };
-            }
+            { nixpkgs.hostPlatform = host.system; }
           ];
           specialArgs = {
             inherit
@@ -207,15 +200,20 @@
         })
       ) linuxHosts;
 
-      # Named by hostname, so system-manager finds them.
-      systemConfigs = lib.mapAttrs (
-        name: host:
-        mkSystem {
-          inherit (host) user;
-          inherit host;
-          hostName = name;
-        }
-      ) linuxHosts;
+      systemConfigs =
+        let
+          byHost = lib.mapAttrs (
+            name: host:
+            mkSystem {
+              inherit (host) user;
+              inherit host;
+              hostName = name;
+            }
+          ) linuxHosts;
+          hostsBySystem = lib.groupBy (name: linuxHosts.${name}.system) (builtins.attrNames linuxHosts);
+        in
+        # System Manager first looks up the platform and hostname.
+        byHost // lib.mapAttrs (_: names: lib.getAttrs names byHost) hostsBySystem;
 
       # The name of each attribute is the hostname.
       darwinConfigurations = lib.mapAttrs (
@@ -269,7 +267,8 @@
           )
         ) linuxHosts
         // lib.mapAttrs' (
-          name: _: lib.nameValuePair "system-${name}" (evalCheck "system-${name}" self.systemConfigs.${name})
+          name: host:
+          lib.nameValuePair "system-${name}" (evalCheck "system-${name}" self.systemConfigs.${host.system}.${name})
         ) linuxHosts
         // lib.mapAttrs' (
           name: _:
