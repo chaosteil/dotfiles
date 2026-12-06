@@ -255,20 +255,29 @@ inputs: [
         ps = final.python3Packages;
         lib = ps.buildPythonPackage rec {
           pname = "pr-agent";
-          version = "0.49.0";
+          version = "0.51.0";
           pyproject = true;
           src = ps.fetchPypi {
             pname = "pr_agent";
             inherit version;
-            hash = "sha256-WXcY5xwOqo7HkiEzoQZM36DNn/UTTCwlSKHiuzl6Hac=";
+            hash = "sha256-ntiLZPd8MordftTeJAxgCTf7OxE/pKu0GmLtTB7Hwic=";
           };
-          build-system = [ ps.setuptools ];
+          postPatch = ''
+            substituteInPlace pyproject.toml \
+              --replace-fail 'setuptools==84.2.1' setuptools \
+              --replace-fail 'wheel==0.48.0' wheel
+          '';
+          build-system = [
+            ps.setuptools
+            ps.wheel
+          ];
           dependencies = with ps; [
             aiohttp
             anthropic
             certifi
             dynaconf
             fastapi
+            filelock
             gitpython
             gunicorn
             html2text
@@ -286,7 +295,7 @@ inputs: [
             pygithub
             pyjwt
             pyyaml
-            retry
+            regex
             starlette
             starlette-context
             tenacity
@@ -295,6 +304,7 @@ inputs: [
             unidiff
             urllib3
             uvicorn
+            uvicorn-worker
           ];
           pythonRelaxDeps = true;
           pythonImportsCheck = [
