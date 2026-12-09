@@ -73,7 +73,7 @@
 
     # Agent skills
     skill-simple-english = {
-      url = "github:AminBlg/SimpleEnglish/v2.0.0";
+      url = "github:AminBlg/SimpleEnglish/v2.1.2";
       flake = false;
     };
     skill-jujutsu = {
