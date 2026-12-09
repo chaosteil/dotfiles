@@ -76,9 +76,9 @@ also accepts `codex:` links.
 [Linux desktop app](https://learn.chatgpt.com/docs/linux/linux-app) ·
 [Package sources](https://github.com/NixOS/nixpkgs/blob/619c39f6eac5d1ed6b8f073a9414baf7034b2356/pkgs/by-name/ch/chatgpt/source.json)
 
-Home Manager enables remote control for the managed Codex daemon.
-To start that daemon, use `codex remote-control start`. If you need a
-manual pairing code, use `codex remote-control pair`.
+Interactive Codex sessions start the local background server automatically.
+Home Manager enables remote control for that server. If you need a manual
+pairing code, use `codex remote-control pair`.
 [Codex remote control](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-codex-remote-control)
 
 ### Pull request reviews

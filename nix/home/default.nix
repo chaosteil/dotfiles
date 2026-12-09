@@ -196,6 +196,7 @@ in
     settings = {
       # Nix installs and updates Codex.
       check_for_update_on_startup = false;
+      features.daemon_auto_start = true;
       # Commands can write to the folder of the session and to the
       # workspaces of AGENTS.md, and can use the network, for example to
       # push. Other writes still ask first.
