@@ -161,7 +161,6 @@ in
     # programs.claude-code below.
     ".agents/AGENTS.md".source = agentInstructions;
     ".codex/AGENTS.md".source = agentInstructions;
-    ".codex/agents/implementer.toml".source = ../../agents/codex/implementer.toml;
     ".gemini/AGENTS.md".source = agentInstructions;
     ".claude/skills/program-status".source = link "agents/claude/plugins/program-status";
     ".gitconfig".source = link "git/.gitconfig";
@@ -222,7 +221,6 @@ in
 
     inherit skills;
 
-    agents.implementer = ../../agents/claude/agents/implementer.md;
     hooksDir = ../../agents/claude/hooks;
 
     settings =
@@ -275,9 +273,7 @@ in
             (hook "session-start.sh" // { matcher = "startup|resume"; })
             (panes { async = true; })
           ];
-          # Hand an approved plan to the implementer.
           PostToolUse = [
-            (hook "plan-approved.sh" // { matcher = "ExitPlanMode"; })
             # Let the codeview review fill the Rex window.
             {
               matcher = "Bash";

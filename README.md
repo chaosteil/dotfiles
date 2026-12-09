@@ -38,7 +38,6 @@ agent 'Explain this change'
 slop 'Explain this change'
 agent --agent claude 'Explain this change'
 slop --agent claude 'Explain this change'
-agent --agent claude -- --agent implementer 'Implement the approved plan'
 ```
 
 With Codex, both commands use the same approval configuration as direct
@@ -50,8 +49,7 @@ through CLI errors. If auto mode is unavailable, Claude starts in Manual
 mode. Use Claude's mode indicator or `/permissions` to see the active mode.
 [Claude permission modes](https://code.claude.com/docs/en/permission-modes)
 
-Codex uses the Sol `implementer` for approved plans. Claude uses its own
-`implementer`. The Codex rule permits `jj workspace add -r <base> -- <path>`
+The Codex rule permits `jj workspace add -r <base> -- <path>`
 with `default@` or `default@-` as the base. See the
 [shared agent instructions](agents/AGENTS.md).
 

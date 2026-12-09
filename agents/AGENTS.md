@@ -41,13 +41,6 @@ root information please.
 For all technical output text (code comments, documentation, plans, design
 notes) ALWAYS (!) use the simple-english skill for ASD-STE100.
 
-## Plans
-
-When the user approves a plan, give it to a separate implementation agent.
-In Codex and Claude Code, use the `implementer` agent. Give it the full plan
-word for word. Add the repository path and the test commands. Read its
-report and diff before you report to the user.
-
 ## Shared checkouts
 
 If another agent session works in the same repository, do not edit files in
