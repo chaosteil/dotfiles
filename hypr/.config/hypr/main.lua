@@ -408,6 +408,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "helldivers-2-cursor",
+	match = { class = "^steam_app_553850$" },
+	confine_pointer = true,
+})
+
+hl.window_rule({
 	-- Games in development with Bevy
 	name = "float-bevy",
 	match = { title = ".*- bevy$" },
