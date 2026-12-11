@@ -76,6 +76,7 @@ in
       "thunar"
       "todoist-electron"
       "tumbler"
+      "vlc"
       "wl-clipboard"
       "zoom-us"
     ]
