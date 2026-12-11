@@ -67,6 +67,7 @@ in
       "gvfs"
       "hyprshot"
       "linux-wallpaperengine"
+      "loupe"
       "obs-studio"
       "openscad-unstable"
       "playerctl"
@@ -197,6 +198,11 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      "image/avif" = "org.gnome.Loupe.desktop";
+      "image/gif" = "org.gnome.Loupe.desktop";
+      "image/jpeg" = "org.gnome.Loupe.desktop";
+      "image/png" = "org.gnome.Loupe.desktop";
+      "image/webp" = "org.gnome.Loupe.desktop";
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
       "x-scheme-handler/chrome" = "firefox.desktop";
