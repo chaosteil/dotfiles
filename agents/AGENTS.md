@@ -38,8 +38,7 @@ root information please.
 
 ## Text Style
 
-For all technical output text (code comments, documentation, plans, design
-notes) ALWAYS (!) use the simple-english skill for ASD-STE100.
+Use the `simple-english` skill only when I ask for it.
 
 ## Shared checkouts
 
