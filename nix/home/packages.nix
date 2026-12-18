@@ -67,7 +67,9 @@
 
   # Some cargo items
   "cargo-audit"
+  "cargo-binstall"
   "cargo-cache"
+  "cargo-clean-all"
   "cargo-generate"
   "cargo-insta"
   "cargo-dist"
@@ -75,4 +77,5 @@
   "cargo-flamegraph"
   "cargo-nextest"
   "cargo-update"
+  "kache"
 ]

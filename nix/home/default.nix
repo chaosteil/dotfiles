@@ -97,12 +97,39 @@ in
   ++ agentLaunchers
   ++ namedPackages (import ./packages.nix ++ config.local.apps);
 
+  programs.cargo = {
+    enable = true;
+    package = null; # rust-bin already supplies Cargo.
+    settings = {
+      build.rustc-wrapper = lib.getExe pkgs.kache;
+      # Match kache init for native dependencies without changing cross compilers.
+      env = {
+        HOST_CC = "${lib.getExe pkgs.kache} cc";
+        HOST_CXX = "${lib.getExe pkgs.kache} c++";
+        CC_KNOWN_WRAPPER_CUSTOM = "kache";
+      };
+    };
+  };
+
   # init.lua of Rex loads the chaoshub action from here.
   xdg.dataFile."chaoshub/rex/chaoshub.lua".source = "${inputs.chaoshub}/contrib/rex/chaoshub.lua";
 
   xdg.configFile = {
     "home-manager".source = link "nix";
     "fish/config.fish".enable = false;
+
+    "kache/config.toml".source = (pkgs.formats.toml { }).generate "kache.toml" {
+      cache = {
+        gc_max_age_hours = 30 * 24;
+        auto_clean_unused_units_days = 30;
+        # Switching branches can bring back an older Cargo.lock.
+        auto_clean_outdated_units = false;
+        # Keep whole target directories. Some also contain captures and release ZIPs.
+        auto_clean_orphaned_targets = false;
+        auto_clean_idle_targets_days = 0;
+        auto_recover_targets = false;
+      };
+    };
 
     "atuin".source = link "atuin/.config/atuin";
     "fish".source = link "fish/.config/fish";
