@@ -14,6 +14,8 @@ let
   # The instructions for every coding agent. Each harness reads the same
   # file through its own link.
   agentInstructions = link "agents/AGENTS.md";
+  workspaceRoot = "${config.home.homeDirectory}/code/workspaces";
+  kache = lib.getExe pkgs.kache;
 
   # The name that programs.claude-code gives to its settings file.
   claudeSettings = "${config.programs.claude-code.configDir}/settings.json";
@@ -101,11 +103,13 @@ in
     enable = true;
     package = null; # rust-bin already supplies Cargo.
     settings = {
-      build.rustc-wrapper = lib.getExe pkgs.kache;
+      build.rustc-wrapper = kache;
+      # Native tests share compiler slots across concurrent workspaces.
+      target.${pkgs.stdenv.hostPlatform.rust.rustcTarget}.runner = "${kache} test-runner";
       # Match kache init for native dependencies without changing cross compilers.
       env = {
-        HOST_CC = "${lib.getExe pkgs.kache} cc";
-        HOST_CXX = "${lib.getExe pkgs.kache} c++";
+        HOST_CC = "${kache} cc";
+        HOST_CXX = "${kache} c++";
         CC_KNOWN_WRAPPER_CUSTOM = "kache";
       };
     };
@@ -120,6 +124,8 @@ in
 
     "kache/config.toml".source = (pkgs.formats.toml { }).generate "kache.toml" {
       cache = {
+        # Split the usual 5% disk budget between interactive builds and Codex.
+        local_max_share = 2;
         gc_max_age_hours = 30 * 24;
         auto_clean_unused_units_days = 30;
         # Switching branches can bring back an older Cargo.lock.
@@ -232,7 +238,15 @@ in
       approvals_reviewer = "auto_review";
       sandbox_workspace_write = {
         network_access = true;
-        writable_roots = [ "${config.home.homeDirectory}/code/workspaces" ];
+        writable_roots = [ workspaceRoot ];
+      };
+      # Sandboxed sessions share a writable store, separate from shell builds.
+      # Cargo keeps the default target directory in each checkout.
+      shell_environment_policy.set = {
+        KACHE_CACHE_DIR = "${workspaceRoot}/.kache";
+        # The daemon needs a private socket directory in the sandbox.
+        KACHE_RUNTIME_DIR = "${workspaceRoot}/.kache-runtime";
+        KACHE_MAX_SHARE = "3";
       };
     };
   };
