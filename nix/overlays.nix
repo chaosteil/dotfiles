@@ -3,6 +3,25 @@
 inputs: [
   inputs.rust-overlay.overlays.default
 
+  # Jolt needs MTLPipelineOptionBindingInfo from SDK 15. Build only the
+  # library for Blender. The samples and viewer need Xcode's Metal compiler.
+  # Remove once the lock includes https://github.com/NixOS/nixpkgs/pull/604936.
+  (
+    final: prev:
+    prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+      jolt-physics = prev.jolt-physics.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.apple-sdk_15 ];
+        cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+          (prev.lib.cmakeBool "TARGET_SAMPLES" false)
+          (prev.lib.cmakeBool "TARGET_VIEWER" false)
+          (prev.lib.cmakeBool "TARGET_UNIT_TESTS" false)
+          (prev.lib.cmakeBool "TARGET_HELLO_WORLD" false)
+          (prev.lib.cmakeBool "TARGET_PERFORMANCE_TEST" false)
+        ];
+      });
+    }
+  )
+
   # These apps keep the code signature of the vendor. macOS refuses to open an
   # app when the bundle does not agree with that signature. Each patch below
   # removes a change that the nixpkgs build makes to a signed file.
