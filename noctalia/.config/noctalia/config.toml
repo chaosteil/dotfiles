@@ -100,6 +100,7 @@ monitors = [ "DP-1" ]
 pinned = [
     "firefox",
     "com.mitchellh.ghostty",
+    "chatgpt",
     "notion",
     "todoist",
     "spotify",

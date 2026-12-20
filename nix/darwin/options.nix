@@ -37,6 +37,7 @@ in
       default = [
         "${nixApps}/Firefox.app"
         "/Applications/Rex.app"
+        "${nixApps}/ChatGPT.app"
         "${nixApps}/Notion.app"
         "/Applications/Notion Calendar.app"
         "/Applications/Todoist.app"
