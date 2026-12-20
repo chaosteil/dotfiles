@@ -25,6 +25,9 @@ inputs: [
           # Blender pins a revision of OpenTimelineIO that builds for both
           # arm64 and x86_64. Nix supplies Minizip and Imath only for the host.
           opentimelineio = prev.opentimelineio.overrideAttrs (old: {
+            # Blender and the libraries live in separate store paths, so
+            # @loader_path cannot find the libraries beside the executable.
+            nativeBuildInputs = old.nativeBuildInputs ++ [ final.fixDarwinDylibNames ];
             cmakeFlags = old.cmakeFlags ++ [
               (prev.lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" prev.stdenv.hostPlatform.darwinArch)
             ];
