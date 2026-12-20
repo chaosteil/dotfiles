@@ -3,12 +3,12 @@
 inputs: [
   inputs.rust-overlay.overlays.default
 
-  # Jolt needs MTLPipelineOptionBindingInfo from SDK 15. Build only the
-  # library for Blender. The samples and viewer need Xcode's Metal compiler.
-  # Remove once the lock includes https://github.com/NixOS/nixpkgs/pull/604936.
   (
     final: prev:
     prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+      # Jolt needs MTLPipelineOptionBindingInfo from SDK 15. Build only the
+      # library for Blender. The samples and viewer need Xcode's Metal compiler.
+      # Remove once the lock includes https://github.com/NixOS/nixpkgs/pull/604936.
       jolt-physics = prev.jolt-physics.overrideAttrs (old: {
         buildInputs = (old.buildInputs or [ ]) ++ [ final.apple-sdk_15 ];
         cmakeFlags = (old.cmakeFlags or [ ]) ++ [
@@ -19,6 +19,16 @@ inputs: [
           (prev.lib.cmakeBool "TARGET_PERFORMANCE_TEST" false)
         ];
       });
+
+      # Blender pins a revision of OpenTimelineIO that builds for both
+      # arm64 and x86_64. Nix supplies Minizip and Imath only for the host.
+      blender = prev.blender.override {
+        opentimelineio = prev.opentimelineio.overrideAttrs (old: {
+          cmakeFlags = old.cmakeFlags ++ [
+            (prev.lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" prev.stdenv.hostPlatform.darwinArch)
+          ];
+        });
+      };
     }
   )
 
