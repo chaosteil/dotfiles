@@ -20,15 +20,32 @@ inputs: [
         ];
       });
 
-      # Blender pins a revision of OpenTimelineIO that builds for both
-      # arm64 and x86_64. Nix supplies Minizip and Imath only for the host.
-      blender = prev.blender.override {
-        opentimelineio = prev.opentimelineio.overrideAttrs (old: {
-          cmakeFlags = old.cmakeFlags ++ [
-            (prev.lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" prev.stdenv.hostPlatform.darwinArch)
-          ];
+      blender =
+        let
+          # Blender pins a revision of OpenTimelineIO that builds for both
+          # arm64 and x86_64. Nix supplies Minizip and Imath only for the host.
+          opentimelineio = prev.opentimelineio.overrideAttrs (old: {
+            cmakeFlags = old.cmakeFlags ++ [
+              (prev.lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" prev.stdenv.hostPlatform.darwinArch)
+            ];
+          });
+
+          # Blender 5.3 removed the Xcode 15 linker workaround. Skip the
+          # hunk for that block in the nixpkgs patch to platform_apple.cmake.
+          updatePatch =
+            patch:
+            if baseNameOf patch == "darwin.patch" then
+              final.runCommand "blender-darwin.patch" { } ''
+                sed '/^@@ -411,12 +403,12 @@/,/^diff --git /{ /^diff --git /!d; }' ${patch} > "$out"
+              ''
+            else
+              patch;
+        in
+        (prev.blender.override { inherit opentimelineio; }).overrideAttrs (old: {
+          patches = map updatePatch old.patches;
+          # nixpkgs disables Xcode detection. Skip flags for Xcode 26.4 and up.
+          cmakeFlags = old.cmakeFlags ++ [ (prev.lib.cmakeFeature "XCODE_VERSION" "0") ];
         });
-      };
     }
   )
 
