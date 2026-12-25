@@ -80,6 +80,23 @@ inputs: [
         [ prev.google-cloud-sdk.components.gke-gcloud-auth-plugin ];
   })
 
+  # LLVM 23 added a filesystem argument before the environment variable
+  # in ParseCommandLineOptions. Use the default filesystem in both tools.
+  (_final: prev: {
+    nixd =
+      if prev.nixd.version == "2.9.4" && prev.lib.versionAtLeast prev.llvmPackages.llvm.version "23" then
+        prev.nixd.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            substituteInPlace tools/nixd.cpp \
+              --replace-fail '"NIXD_FLAGS"' 'nullptr, "NIXD_FLAGS"'
+            substituteInPlace tools/nixd-attrset-eval.cpp \
+              --replace-fail '"NIXD_NIXPKGS_EVAL_FLAGS"' 'nullptr, "NIXD_NIXPKGS_EVAL_FLAGS"'
+          '';
+        })
+      else
+        prev.nixd;
+  })
+
   # The host EGL platform files name the NVIDIA plugins by soname only. Add
   # /run/opengl-driver/lib to the RUNPATH so that nix programs find them.
   (final: prev: {
