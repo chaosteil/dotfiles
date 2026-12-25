@@ -14,6 +14,7 @@ in
   imports = [
     ./hyprland.nix
     ./camera-light.nix
+    ./rex-rune.nix
   ];
 
   targets.genericLinux.enable = true;
