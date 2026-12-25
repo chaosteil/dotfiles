@@ -36,8 +36,20 @@ The script does these steps. You can run it again and again:
 6. It runs the nix bootstrap: Home Manager, then system-manager.
 7. It prints the steps that stay manual.
 
-After the first system-manager switch, run
-`sudo systemctl restart nix-daemon`.
+Run `sudo systemctl restart nix-daemon` after the first system-manager
+switch and whenever a switch changes `/etc/nix/nix.conf`.
+
+## Disk space during updates
+
+The installer runs both switches, so you can run it on its own for a
+full update. For dotfiles changes alone, use the switch commands in
+[`nix/flake.nix`](../../nix/flake.nix).
+
+During builds, Nix starts collecting unused store paths below 16 GiB
+free. It stops at 32 GiB free or when it runs out of unused paths.
+This keeps rollback generations intact. If space is still tight, check
+`df -h /nix/store` and review `home-manager generations` and
+`nix profile history` before removing any rollback points.
 
 ## The package lists
 

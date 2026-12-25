@@ -156,7 +156,11 @@ in
       build-users-group = nixbld
       experimental-features = nix-command flakes
       auto-optimise-store = true
-      max-jobs = auto
+      # Limit simultaneous build directories during large flake updates.
+      max-jobs = 4
+      # Collect unused paths between weekly runs without expiring generations.
+      min-free = 16G
+      max-free = 32G
       warn-dirty = false
     '';
     replaceExisting = true;

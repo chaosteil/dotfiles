@@ -30,8 +30,10 @@
   #    The tools find the correct configuration from $USER and the
   #    hostname. No #attribute is necessary.
   # 6. Linux has a system layer in nix/system/ (like nix-darwin). Apply it
-  #    after home-manager, and restart nix-daemon after the first switch:
+  #    after home-manager:
   #      system-manager switch --flake ~/dotfiles/nix --sudo
+  #    After the first switch or a change to /etc/nix/nix.conf:
+  #      sudo systemctl restart nix-daemon
   #    A new Arch machine starts with ~/dotfiles/setup/arch-nix/install.sh.
   # 7. After an NVIDIA driver update from pacman, run "nvidia-sync" and
   #    reboot.
