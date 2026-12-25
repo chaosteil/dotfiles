@@ -1,0 +1,48 @@
+--- a/src/types/spec.rs
++++ b/src/types/spec.rs
+@@ -373,9 +373,7 @@
+     fn path_abempty_parser<'url>(
+     ) -> impl Parser<
+         &'url str,
+-        Output = <dyn Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> as Parser<
+-            &'url str,
+-        >>::Output,
++        Output = &'url str,
+         Error = nom::error::Error<&'url str>,
+     >{
+         #[cfg(feature = "log")]
+@@ -397,9 +395,7 @@
+     fn path_ssh_parser<'url>(
+     ) -> impl Parser<
+         &'url str,
+-        Output = <dyn Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> as Parser<
+-            &'url str,
+-        >>::Output,
++        Output = &'url str,
+         Error = nom::error::Error<&'url str>,
+     >{
+         #[cfg(feature = "log")]
+@@ -421,9 +417,7 @@
+     fn path_rootless_parser<'url>(
+     ) -> impl Parser<
+         &'url str,
+-        Output = <dyn Parser<&'url str, Output = &'url str, Error = nom::error::Error<&'url str>> as Parser<
+-            &'url str,
+-        >>::Output,
++        Output = &'url str,
+         Error = nom::error::Error<&'url str>,
+     >{
+         #[cfg(feature = "log")]
+@@ -443,11 +437,7 @@
+     /// consuming parser for `git:` (short git) as scheme for normalizing
+     fn short_git_scheme_parser<'url>() -> impl Parser<
+         &'url str,
+-        Output = <dyn Parser<
+-            &'url str,
+-            Output = Option<&'url str>,
+-            Error = nom::error::Error<&'url str>,
+-        > as Parser<&'url str>>::Output,
++        Output = Option<&'url str>,
+         Error = nom::error::Error<&'url str>,
+     > {
+         #[cfg(feature = "log")]
