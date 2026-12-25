@@ -84,6 +84,7 @@ in
     ++ [
       inputs.system-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
       rex
+      inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
     ++ [
       pkgs.noto-fonts

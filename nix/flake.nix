@@ -72,6 +72,9 @@
     # https://www.superlogical.com/rex/docs/linux/installation
     # Rex keeps its own nixpkgs. The release binary crashes with a newer glibc.
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    # Keep the client's own nixpkgs for its Rust and Zig toolchains.
+    # https://github.com/shuv1337/rex-rune/blob/master/docs/nix.md
+    rex-rune.url = "github:shuv1337/rex-rune";
 
     # Agent skills
     skill-simple-english = {
