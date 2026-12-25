@@ -95,11 +95,10 @@ icon_size = 35
 layer = "overlay"
 monitors = [ "DP-1" ]
 # The same order as the macOS dock (dockApps in nix/darwin/options.nix).
-# Ghostty is in the place of Rex. Linux has no Notion Calendar and no
-# iPhone Mirroring.
+# Rex Rune is the Linux client. Linux has no Notion Calendar or iPhone Mirroring.
 pinned = [
     "firefox",
-    "com.mitchellh.ghostty",
+    "dev.shuv.rex-rune",
     "chatgpt",
     "notion",
     "todoist",

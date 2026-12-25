@@ -176,7 +176,8 @@ local windowMod = "ALT" -- Sets "Alt" key as windows modifier
 
 hl.bind(mainMod .. " + CTRL + Q", hl.dsp.exec_cmd(ipc .. "session lock"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty"))
+-- A plain launch restores the last session. The shortcut opens a fresh shell.
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd('rex-rune --dir "$HOME"'))
 hl.bind(
 	mainMod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
@@ -298,7 +299,7 @@ end
 
 hl.on("hyprland.start", function()
 	setSilent(true)
-	hl.exec_cmd("ghostty", { workspace = "1" })
+	hl.exec_cmd("rex-rune", { workspace = "1" })
 	for _, cmd in ipairs(autostart) do
 		hl.exec_cmd(cmd)
 	end

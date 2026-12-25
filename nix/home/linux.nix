@@ -85,6 +85,10 @@ in
       inputs.system-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
       rex
       inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # Thunar's exo-open needs the helper, but not the Xfce desktop settings.
+      (pkgs.linkFarm "xfce4-mime-helper" {
+        "bin/xfce4-mime-helper" = lib.getExe' pkgs.xfce4-settings "xfce4-mime-helper";
+      })
     ]
     ++ [
       pkgs.noto-fonts
@@ -147,6 +151,30 @@ in
 
   fonts.fontconfig.enable = true;
 
+  home.sessionVariables.TERMINAL = "rex-rune";
+  systemd.user.sessionVariables.TERMINAL = "rex-rune";
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [
+      "dev.shuv.rex-rune.desktop"
+      "com.mitchellh.ghostty.desktop"
+    ];
+  };
+
+  # Thunar's Open Terminal Here starts the helper in the chosen directory.
+  xdg.configFile."xfce4/helpers.rc".text = "TerminalEmulator=rex-rune\n";
+  xdg.dataFile."xfce4/helpers/rex-rune.desktop".text = ''
+    [Desktop Entry]
+    Version=1.0
+    Type=X-XFCE-Helper
+    Name=Rex Rune
+    Icon=dev.shuv.rex-rune
+    X-XFCE-Category=TerminalEmulator
+    X-XFCE-Binaries=rex-rune;
+    X-XFCE-Commands=%B --dir .;
+    X-XFCE-CommandsWithParameter=%B --dir . -e %s;
+  '';
+
   # 10.5pt on macOS (72 DPI) is 7.875pt on Linux (96 DPI).
   xdg.configFile."ghostty/local.conf".text = ''
     font-size = 7.875
@@ -199,6 +227,7 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      "x-scheme-handler/rex" = "dev.shuv.rex-rune.desktop";
       "image/avif" = "org.gnome.Loupe.desktop";
       "image/gif" = "org.gnome.Loupe.desktop";
       "image/jpeg" = "org.gnome.Loupe.desktop";
