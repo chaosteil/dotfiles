@@ -27,3 +27,5 @@ Session.vim
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+**/.claude/settings.local.json
