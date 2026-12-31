@@ -97,21 +97,6 @@ inputs: [
         prev.nixd;
   })
 
-  # Rust 1.100 rejects dyn Parser in git-url-parse 0.6.0. Spell out the
-  # four output types in Moon's writable copy of the crate.
-  (_final: prev: {
-    moon =
-      if prev.moon.version == "2.6.10" then
-        prev.moon.overrideAttrs (old: {
-          prePatch = (old.prePatch or "") + ''
-            patch -d "$cargoDepsCopy"/source-registry-*/git-url-parse-0.6.0 -p1 \
-              < ${./patches/git-url-parse-0.6.0.patch}
-          '';
-        })
-      else
-        prev.moon;
-  })
-
   # The host EGL platform files name the NVIDIA plugins by soname only. Add
   # /run/opengl-driver/lib to the RUNPATH so that nix programs find them.
   (final: prev: {
